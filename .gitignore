@@ -8,3 +8,8 @@ venv/
 .mypy_cache/
 .ruff_cache/
 *.log
+vendor/
+# futu-opend-rs is "no redistribution" (proprietary free) — fetch via
+# scripts/install-futu-opend-rs.sh, do not commit the binaries or docs.
+bin/
+share/
