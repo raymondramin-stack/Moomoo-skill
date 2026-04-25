@@ -24,9 +24,9 @@ into `bin/`. To re-fetch / upgrade:
 ./scripts/install-futu-opend-rs.sh
 ```
 
-The script downloads the official tarball from `futuapi.com`, verifies its
-SHA-256 against the Homebrew formula, and installs `futu-opend`, `futu-mcp`,
-and `futucli` into `./bin`. Example configs land in
+The script downloads the official tarball from `futuapi.com`, verifies it
+against the upstream `.sha256` sidecar, and installs `futu-opend`,
+`futu-mcp`, and `futucli` into `./bin`. Example configs land in
 `share/futu-opend-rs/examples/`.
 
 Verify:

@@ -8,14 +8,10 @@ VERSION="1.4.92"
 BASE_URL="https://futuapi.com/releases/rs-v${VERSION}"
 
 case "$(uname -s)-$(uname -m)" in
-  Linux-x86_64)   ASSET="futu-opend-rs-${VERSION}-linux-x86_64.tar.gz"
-                  SHA256="ca0cf72a2d5761763b08c1ce1f9a0018ffeadb498286cafb925b90ceb06859b6" ;;
-  Linux-aarch64)  ASSET="futu-opend-rs-${VERSION}-linux-aarch64.tar.gz"
-                  SHA256="" ;;
-  Darwin-arm64)   ASSET="futu-opend-rs-${VERSION}-macos-arm64.tar.gz"
-                  SHA256="" ;;
-  Darwin-x86_64)  ASSET="futu-opend-rs-${VERSION}-macos-x86_64.tar.gz"
-                  SHA256="" ;;
+  Linux-x86_64)   ASSET="futu-opend-rs-${VERSION}-linux-x86_64.tar.gz" ;;
+  Linux-aarch64)  ASSET="futu-opend-rs-${VERSION}-linux-aarch64.tar.gz" ;;
+  Darwin-arm64)   ASSET="futu-opend-rs-${VERSION}-macos-arm64.tar.gz" ;;
+  Darwin-x86_64)  ASSET="futu-opend-rs-${VERSION}-macos-x86_64.tar.gz" ;;
   *)              echo "Unsupported platform: $(uname -s)-$(uname -m)" >&2
                   exit 1 ;;
 esac
@@ -25,13 +21,9 @@ WORK="${ROOT}/vendor"
 mkdir -p "${WORK}" "${ROOT}/bin" "${ROOT}/share/futu-opend-rs/examples" "${ROOT}/share/doc/futu-opend-rs"
 
 cd "${WORK}"
-curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 -o "${ASSET}" "${BASE_URL}/${ASSET}"
-
-if [[ -n "${SHA256}" ]]; then
-  echo "${SHA256}  ${ASSET}" | sha256sum -c -
-else
-  echo "warning: no pinned sha256 for $(uname -s)-$(uname -m); skipping verification" >&2
-fi
+curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 -o "${ASSET}"         "${BASE_URL}/${ASSET}"
+curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 -o "${ASSET}.sha256"  "${BASE_URL}/${ASSET}.sha256"
+sha256sum -c "${ASSET}.sha256"
 
 rm -rf extracted && mkdir extracted
 tar -xzf "${ASSET}" -C extracted
