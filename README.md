@@ -58,6 +58,47 @@ gRPC interfaces. See `share/futu-opend-rs/examples/futu-opend.toml` for a
 complete config and `share/doc/futu-opend-rs/README.md` for the full
 upstream docs.
 
+For moomoo accounts (US/SG/AU/JP/CA):
+
+```bash
+./bin/futu-opend --platform moomoo \
+                 --login-account <account> \
+                 --login-pwd '<password>'
+```
+
+Avoid passing the password on the command line on shared hosts — use
+`--login-pwd-md5 <md5>` or `--login-pwd-file <path>` instead. The CLI
+flag form ends up in `ps` and shell history.
+
+## Run the tests
+
+Tests live in `tests/` and connect to whatever gateway is reachable on
+`127.0.0.1:11111` (override with `FUTU_OPEND_HOST` / `FUTU_OPEND_PORT`).
+**No credentials live in this repo** — start the gateway yourself first.
+
+```bash
+./run-tests.sh                    # full suite
+./run-tests.sh tests/test_smoke.py        # just the connectivity smoke
+./run-tests.sh tests/test_quotes.py -k snapshot
+```
+
+Trade-side tests (`tests/test_account.py::test_positions`) skip unless
+you export the trade-unlock password as an env var:
+
+```bash
+export FUTU_TRADE_PWD_MD5="$(printf '%s' '<your trade pwd>' | md5sum | awk '{print $1}')"
+./run-tests.sh tests/test_account.py
+```
+
+Recommended SSH-from-iPad workflow:
+
+1. Spin up a VPS in HK / SG / TYO (close to Futu/moomoo servers).
+2. SSH in (Blink Shell / Termius / a-Shell).
+3. `git clone` this repo, run `./scripts/install-futu-opend-rs.sh`.
+4. Start the gateway in one tmux pane (you type the password — nobody
+   else sees it).
+5. Run `./run-tests.sh` in another pane.
+
 ## License
 
 `futu-opend-rs` ships under a proprietary "free to use, no modification, no
